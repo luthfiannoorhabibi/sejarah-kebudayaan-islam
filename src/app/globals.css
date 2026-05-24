@@ -1,0 +1,313 @@
+@import "tailwindcss";
+
+/* ========================================
+   DESIGN TOKENS — Desert & Islamic Palette
+   ======================================== */
+:root {
+  /* Core backgrounds — blend with frame sequence */
+  --bg-primary: #0d0a07;
+  --bg-secondary: #1a120b;
+  --bg-tertiary: #231a10;
+  --bg-card: rgba(26, 18, 11, 0.7);
+
+  /* Sand & Desert tones */
+  --sand-100: #f5e6d0;
+  --sand-200: #e8d5a3;
+  --sand-300: #d4a574;
+  --sand-400: #c4956a;
+  --sand-500: #a67c52;
+  --sand-600: #8b6914;
+
+  /* Gold accents */
+  --gold: #c9a84c;
+  --gold-light: #e8d5a3;
+  --gold-dark: #8b6914;
+  --gold-glow: rgba(201, 168, 76, 0.15);
+
+  /* Islamic green */
+  --green-accent: #2d5a27;
+  --green-light: #4a8c3f;
+  --green-glow: rgba(45, 90, 39, 0.2);
+
+  /* Text */
+  --text-primary: #f5e6d0;
+  --text-secondary: rgba(245, 230, 208, 0.7);
+  --text-muted: rgba(245, 230, 208, 0.4);
+
+  /* Misc */
+  --border-subtle: rgba(201, 168, 76, 0.15);
+  --border-gold: rgba(201, 168, 76, 0.3);
+  --overlay: rgba(13, 10, 7, 0.6);
+  --backdrop-blur: blur(20px);
+
+  /* Animation */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --duration-fast: 0.3s;
+  --duration-normal: 0.6s;
+  --duration-slow: 1.2s;
+}
+
+/* ========================================
+   BASE STYLES
+   ======================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: auto; /* Lenis handles scroll */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-outfit), 'Outfit', sans-serif;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* ========================================
+   SCROLLBAR
+   ======================================== */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--sand-500);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gold);
+}
+
+/* ========================================
+   SELECTION
+   ======================================== */
+::selection {
+  background: rgba(201, 168, 76, 0.3);
+  color: var(--sand-100);
+}
+
+/* ========================================
+   TYPOGRAPHY SCALE
+   ======================================== */
+.text-display {
+  font-size: clamp(3rem, 8vw, 8rem);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+
+.text-headline {
+  font-size: clamp(2rem, 5vw, 4.5rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.text-title {
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.text-body-lg {
+  font-size: clamp(1.125rem, 2vw, 1.375rem);
+  font-weight: 400;
+  line-height: 1.7;
+}
+
+.text-body {
+  font-size: clamp(1rem, 1.5vw, 1.125rem);
+  font-weight: 400;
+  line-height: 1.7;
+}
+
+.text-caption {
+  font-size: clamp(0.75rem, 1vw, 0.875rem);
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ========================================
+   ARABIC TYPOGRAPHY
+   ======================================== */
+.font-arabic {
+  font-family: 'Noto Sans Arabic', 'Outfit', sans-serif;
+  direction: rtl;
+}
+
+.text-arabic-display {
+  font-family: 'Noto Sans Arabic', serif;
+  font-size: clamp(2rem, 5vw, 4rem);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+/* ========================================
+   ISLAMIC GEOMETRIC PATTERNS
+   ======================================== */
+.islamic-pattern-bg {
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c9a84c' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+.islamic-border-top {
+  border-top: 1px solid var(--border-gold);
+  position: relative;
+}
+
+.islamic-border-top::before {
+  content: '✦';
+  position: absolute;
+  top: -0.6em;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--gold);
+  font-size: 0.8rem;
+  background: var(--bg-primary);
+  padding: 0 1rem;
+}
+
+/* ========================================
+   GRADIENT UTILITIES
+   ======================================== */
+.gradient-gold {
+  background: linear-gradient(135deg, var(--gold), var(--sand-300));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-sand {
+  background: linear-gradient(180deg, var(--sand-100), var(--sand-300));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-bg-warm {
+  background: linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-secondary) 50%, var(--bg-tertiary) 100%);
+}
+
+.gradient-overlay-bottom {
+  background: linear-gradient(0deg, var(--bg-primary) 0%, transparent 100%);
+}
+
+.gradient-overlay-top {
+  background: linear-gradient(180deg, var(--bg-primary) 0%, transparent 100%);
+}
+
+/* ========================================
+   GLASSMORPHISM CARDS
+   ======================================== */
+.glass-card {
+  background: rgba(26, 18, 11, 0.6);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-subtle);
+  border-radius: 1rem;
+}
+
+.glass-card-gold {
+  background: rgba(26, 18, 11, 0.6);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-gold);
+  border-radius: 1rem;
+}
+
+/* ========================================
+   CINEMATIC SECTION SPACING
+   ======================================== */
+.section-padding {
+  padding: clamp(4rem, 10vh, 8rem) clamp(1.5rem, 5vw, 4rem);
+}
+
+.section-padding-lg {
+  padding: clamp(6rem, 15vh, 12rem) clamp(1.5rem, 5vw, 4rem);
+}
+
+/* ========================================
+   CANVAS SEQUENCE
+   ======================================== */
+.sequence-canvas {
+  position: sticky;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  display: block;
+}
+
+/* ========================================
+   LOADING SCREEN
+   ======================================== */
+.loader-container {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-primary);
+}
+
+.loader-bar {
+  width: 200px;
+  height: 2px;
+  background: rgba(201, 168, 76, 0.2);
+  border-radius: 1px;
+  overflow: hidden;
+}
+
+.loader-bar-fill {
+  height: 100%;
+  background: var(--gold);
+  border-radius: 1px;
+  transition: width 0.3s var(--ease-out-expo);
+}
+
+/* ========================================
+   REDUCED MOTION
+   ======================================== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ========================================
+   MOBILE OPTIMIZATIONS
+   ======================================== */
+@media (max-width: 768px) {
+  .text-display {
+    font-size: clamp(2rem, 10vw, 3.5rem);
+  }
+
+  .text-headline {
+    font-size: clamp(1.5rem, 7vw, 2.5rem);
+  }
+
+  .section-padding {
+    padding: clamp(3rem, 8vh, 5rem) 1.25rem;
+  }
+}
